@@ -1,0 +1,36 @@
+{
+    "name": "roastery",
+    "module": "index.ts",
+    "type": "module",
+    "private": true,
+    "devDependencies": {
+        "@types/bun": "latest"
+    },
+    "peerDependencies": {
+        "typescript": "^5"
+    },
+    "scripts": {
+        "start:dev": "bun --watch run src/index.ts",
+        "start": "docker compose up -d --build"
+    },
+    "dependencies": {
+        "@roastery-adapters/cache": "^0.0.5",
+        "@roastery-adapters/models": "^0.0.4",
+        "@roastery-adapters/post": "^0.0.1",
+        "@roastery-capsules/api-docs": "^0.0.3",
+        "@roastery-capsules/api-error-handler": "^0.0.4",
+        "@roastery-capsules/api-response-mapper": "^0.0.2",
+        "@roastery-capsules/auth": "^0.0.1",
+        "@roastery-capsules/env": "^0.0.4",
+        "@roastery-capsules/models.models": "^0.0.1",
+        "@roastery-capsules/models.models-type": "^0.0.1",
+        "@roastery-capsules/post.post": "^0.0.3",
+        "@roastery-capsules/post.post-content": "^0.0.1",
+        "@roastery-capsules/post.post-tag": "^0.0.4",
+        "@roastery-capsules/post.post-type": "^0.0.3",
+        "@roastery/barista": "^0.0.5",
+        "@roastery/beans": "^0.0.4",
+        "@roastery/seedbed": "^0.0.2",
+        "@roastery/terroir": "^0.0.9"
+    }
+}

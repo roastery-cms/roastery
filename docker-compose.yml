@@ -1,0 +1,58 @@
+services:
+    postgres:
+        image: bitnami/postgresql
+        environment:
+            POSTGRESQL_USERNAME: ${POSTGRESQL_USERNAME}
+            POSTGRESQL_PASSWORD: ${POSTGRESQL_PASSWORD}
+            POSTGRESQL_DATABASE: ${POSTGRESQL_DATABASE}
+        ports:
+            - "5432:5432"
+        volumes:
+            - postgres_data:/bitnami/postgresql
+        healthcheck:
+            test:
+                [
+                    "CMD-SHELL",
+                    'pg_isready -h localhost -U "$$POSTGRESQL_USERNAME" -d "$$POSTGRESQL_DATABASE"',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+        restart: unless-stopped
+
+    redis:
+        image: bitnami/redis
+        environment:
+            ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+            - "6379:6379"
+        volumes:
+            - redis_data:/bitnami/redis/data
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 5s
+            timeout: 3s
+            retries: 10
+        restart: unless-stopped
+
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        env_file:
+            - .env
+        environment:
+            DATABASE_URL: postgres://${POSTGRESQL_USERNAME}:${POSTGRESQL_PASSWORD}@postgres:5432/${POSTGRESQL_DATABASE}
+            REDIS_URL: redis://redis:6379
+        ports:
+            - "${PORT:-8080}:${PORT:-8080}"
+        depends_on:
+            postgres:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+        restart: unless-stopped
+
+volumes:
+    postgres_data:
+    redis_data:

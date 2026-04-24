@@ -1,0 +1,6 @@
+[submodule "adapters/post"]
+	path = adapters/post
+	url = git@github.com:roastery-cms/adapters-post.git
+[submodule "adapters/models"]
+	path = adapters/models
+	url = git@github.com:roastery-cms/adapters-models.git
